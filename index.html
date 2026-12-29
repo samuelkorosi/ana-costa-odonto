@@ -1,221 +1,1685 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR" class="scroll-smooth">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dra. Ana Costa - Odontologia</title>
-    <link rel="icon" type="image/x-icon" href="./assets/favicon.ico">
+    <title>Dra. Ana Costa — Odontologia Integrada em Taubaté</title>
+    <meta name="description"
+        content="Implantes, clareamento, estética dental e prevenção no Centro de Taubaté/SP. Atendimento humanizado, planejamento digital e sem pressa com a Dra. Ana Costa (CRO-SP 000000).">
+    <meta name="theme-color" content="#25332A">
+
+    <!-- Open Graph / Compartilhamento -->
+    <meta property="og:title" content="Dra. Ana Costa — Odontologia Integrada em Taubaté">
+    <meta property="og:description"
+        content="Atendimento odontológico humanizado e moderno no Centro de Taubaté/SP. Agende sua avaliação.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <!-- <meta property="og:image" content="./assets/images/dra_ana_hero.jpeg"> -->
+    <meta property="og:image" content="https://samuelkorosi.github.io/ana-costa-odonto/assets/images/dra_ana_hero.jpeg">
+
+    <!-- Favicon SVG inline -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2325332A'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='26' fill='%23FAF8F5'%3EAC%3C/text%3E%3C/svg%3E">
+
+    <!-- Google Fonts: Lora (editorial) + Plus Jakarta Sans (moderna e legível) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Nothing+You+Could+Do&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
         rel="stylesheet">
-    <script src="https://kit.fontawesome.com/3ea9fe1b2a.js" crossorigin="anonymous"></script>
+
+    <!-- Tailwind CSS Play CDN (Teste). Compilar via Tailwind CLI. -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                        serif: ['Lora', 'Georgia', 'serif'],
+                    },
+                    colors: {
+                        sage: {
+                            50: '#F4F7F5',
+                            100: '#E6EDE8',
+                            200: '#D0DDD5',
+                            300: '#A9BFB1',
+                            400: '#7B9B86',
+                            500: '#5A7C66',
+                            600: '#46624F',
+                            700: '#395041',
+                            800: '#2F4034',
+                            900: '#25332A',
+                            950: '#151D18',
+                        },
+                        warm: {
+                            50: '#FAF8F5',
+                            100: '#F5F0E9',
+                            200: '#EAE1D5',
+                            300: '#D9C8B5',
+                            400: '#C2AA91',
+                        },
+                        champagne: {
+                            50: '#FBF9F4',
+                            100: '#F5EFE0',
+                            500: '#B89552',
+                            600: '#9A7B3E',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
     <link rel="stylesheet" href="styles.css">
 </head>
 
-<body>
-    <header>
-        <nav>
-            <div>
-                <a href="#hero">Home</a>
-                <a href="#sobre">Sobre</a>
-                <a href="#servicos">Serviços</a>
-                <a href="#depoimentos">Depoimentos</a>
-                <a href="#contato">Contato</a>
+<body
+    class="bg-warm-50 text-sage-950 font-sans antialiased overflow-x-hidden selection:bg-sage-200 selection:text-sage-950">
+
+    <!-- Acessibilidade: pular para conteúdo -->
+    <a href="#conteudo-principal"
+        class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:bg-sage-900 focus:text-white focus:px-4 focus:py-2 focus:rounded-lg focus:shadow-lg">
+        Pular para o conteúdo principal
+    </a>
+
+    <!-- Header -->
+    <header id="main-header" class="fixed top-0 left-0 w-full z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3">
+            <div id="nav-container"
+                class="bg-white/80 backdrop-blur-md border border-sage-200/70 rounded-2xl px-4 sm:px-5 py-3 flex items-center justify-between transition-all duration-300">
+                <!-- Logo -->
+                <a href="#hero" class="flex items-center gap-3 group shrink-0">
+                    <span
+                        class="w-10 h-10 rounded-xl bg-sage-900 text-warm-50 font-serif font-semibold text-base flex items-center justify-center tracking-wide shadow-sm group-hover:bg-sage-800 transition-colors"
+                        aria-hidden="true">
+                        AC
+                    </span>
+                    <span class="flex flex-col">
+                        <span class="font-serif text-lg sm:text-xl font-semibold text-sage-950 leading-tight">Dra. Ana
+                            Costa</span>
+                        <span class="text-[10px] tracking-[0.18em] uppercase text-sage-600 font-semibold">Odontologia
+                            Integrada</span>
+                    </span>
+                </a>
+
+                <!-- Links Desktop -->
+                <nav aria-label="Navegação principal" class="hidden lg:flex items-center gap-7">
+                    <a href="#sobre"
+                        class="nav-link text-sm font-medium text-sage-700 hover:text-sage-950 transition-colors py-1">Sobre</a>
+                    <a href="#tratamentos"
+                        class="nav-link text-sm font-medium text-sage-700 hover:text-sage-950 transition-colors py-1">Tratamentos</a>
+                    <a href="#consultorio"
+                        class="nav-link text-sm font-medium text-sage-700 hover:text-sage-950 transition-colors py-1">Consultório</a>
+                    <a href="#depoimentos"
+                        class="nav-link text-sm font-medium text-sage-700 hover:text-sage-950 transition-colors py-1">Depoimentos</a>
+                    <a href="#faq"
+                        class="nav-link text-sm font-medium text-sage-700 hover:text-sage-950 transition-colors py-1">Dúvidas</a>
+                </nav>
+
+                <!-- Ações -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <a href="#pre-agendamento"
+                        class="hidden sm:inline-flex items-center gap-2 bg-sage-800 hover:bg-sage-900 text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition-all duration-300 shadow-sm hover:shadow">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                        </svg>
+                        Agendar Consulta
+                    </a>
+
+                    <button id="mobile-menu-btn" type="button" aria-label="Abrir menu de navegação"
+                        aria-expanded="false" aria-controls="mobile-menu"
+                        class="lg:hidden p-2.5 text-sage-900 hover:bg-sage-100 rounded-xl transition-colors">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <line x1="3" y1="12" x2="21" y2="12"></line>
+                            <line x1="3" y1="18" x2="21" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
             </div>
-        </nav>
+        </div>
     </header>
 
-    <!-- Seção de Hero -->
-    <section id="hero">
-        <div class="image-container"></div>
-        <div class="content">
-            <h1 class="nome">Dra. Ana Costa</h1>
-            <h1 class="slogan">Cuidando do seu sorriso com carinho!</h1>
-            <p>Com um toque de cuidado e qualidade, buscamos o melhor para o seu sorriso.</p>
-            <div class="cta-button">
-                <a
-                    href="https://api.whatsapp.com/send?phone=5512123456789&text=Ol%C3%A1,%20vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20consulta.%20Poderiam%20me%20ajudar%20com%20mais%20informa%C3%A7%C3%B5es%20sobre%20os%20servi%C3%A7os%20e%20hor%C3%A1rios%20dispon%C3%ADveis?">Agende
-                    sua consulta</a>
+    <!-- Menu Mobile Drawer -->
+    <div id="mobile-menu" class="fixed inset-0 z-[60] hidden" aria-hidden="true">
+        <div id="mobile-menu-backdrop"
+            class="absolute inset-0 bg-sage-950/45 backdrop-blur-sm opacity-0 transition-opacity duration-300"></div>
+        <aside id="mobile-menu-panel" role="dialog" aria-modal="true" aria-label="Menu de navegação"
+            class="absolute top-0 right-0 w-[85%] max-w-sm h-full bg-warm-50 shadow-2xl p-6 flex flex-col justify-between translate-x-full transition-transform duration-300">
+            <div>
+                <div class="flex items-center justify-between pb-5 border-b border-sage-200/80">
+                    <div class="flex items-center gap-3">
+                        <span
+                            class="w-9 h-9 rounded-xl bg-sage-900 text-warm-50 font-serif font-semibold text-sm flex items-center justify-center"
+                            aria-hidden="true">AC</span>
+                        <div class="flex flex-col">
+                            <span class="font-serif text-lg font-semibold text-sage-950 leading-tight">Dra. Ana
+                                Costa</span>
+                            <span class="text-[10px] tracking-[0.16em] uppercase text-sage-600 font-semibold">CRO-SP
+                                000000</span>
+                        </div>
+                    </div>
+                    <button id="close-menu-btn" type="button" aria-label="Fechar menu"
+                        class="p-2 text-sage-800 hover:bg-sage-100 rounded-xl transition-colors">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+
+                <nav aria-label="Navegação mobile" class="flex flex-col gap-2 py-6">
+                    <a href="#sobre"
+                        class="mobile-nav-link px-3 py-3 rounded-xl text-base font-medium text-sage-900 hover:bg-sage-100 transition-colors">Sobre
+                        mim</a>
+                    <a href="#tratamentos"
+                        class="mobile-nav-link px-3 py-3 rounded-xl text-base font-medium text-sage-900 hover:bg-sage-100 transition-colors">Tratamentos</a>
+                    <a href="#consultorio"
+                        class="mobile-nav-link px-3 py-3 rounded-xl text-base font-medium text-sage-900 hover:bg-sage-100 transition-colors">O
+                        Consultório</a>
+                    <a href="#depoimentos"
+                        class="mobile-nav-link px-3 py-3 rounded-xl text-base font-medium text-sage-900 hover:bg-sage-100 transition-colors">Depoimentos</a>
+                    <a href="#faq"
+                        class="mobile-nav-link px-3 py-3 rounded-xl text-base font-medium text-sage-900 hover:bg-sage-100 transition-colors">Dúvidas
+                        Frequentes</a>
+                    <a href="#contato"
+                        class="mobile-nav-link px-3 py-3 rounded-xl text-base font-medium text-sage-900 hover:bg-sage-100 transition-colors">Contato
+                        &amp; Localização</a>
+                </nav>
             </div>
-        </div>
-    </section>
 
-    <!-- Seção Sobre -->
-    <section id="sobre">
-        <div class="container">
-            <h2>Sobre Ana Costa</h2>
-            <p>Sou apaixonada pelo meu trabalho e acredito que a odontologia deve ser uma experiência personalizada, que
-                não apenas resolve, mas cuida do sorriso e do bem-estar de cada paciente. Com mais de 10 anos de
-                experiência, cada tratamento é planejado com atenção, para que você se sinta confortável e seguro em
-                todo o processo. Para mim, o sorriso de cada paciente é único, e minha missão é fazer com que ele brilhe
-                da melhor maneira possível.</p>
-        </div>
-    </section>
+            <div class="space-y-4 border-t border-sage-200/80 pt-5">
+                <a href="#pre-agendamento"
+                    class="mobile-nav-link w-full flex items-center justify-center gap-2 bg-sage-800 hover:bg-sage-900 text-white font-semibold py-3.5 rounded-xl transition-colors shadow-sm">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path
+                            d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.14.11-1.84-.12-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.29-5.07-4.49-.15-.2-1.21-1.61-1.21-3.07s.77-2.18 1.04-2.48c.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.6.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.49.22.57.34.07.13.07.72-.17 1.4z" />
+                    </svg>
+                    Pré-agendamento rápido
+                </a>
+                <p class="text-xs text-sage-600 text-center">Rua Exemplo, 123 · Centro, Taubaté/SP<br>Seg a Sex:
+                    08h–18h30 · Sáb: 08h–12h</p>
+            </div>
+        </aside>
+    </div>
 
-    <!-- Seção Serviços -->
-    <section id="servicos">
-        <div class="container">
-            <h2>Serviços</h2>
-            <p class="header">Conheça os tratamentos que oferecemos para garantir a saúde e beleza do seu sorriso.</p>
-            <div class="servicos-grid">
-                <div class="servico-card">
-                    <h3>Odontologia Estética</h3>
-                    <p>Clareamento, restauração e facetas para um sorriso perfeito.</p>
-                </div>
-                <div class="servico-card">
-                    <h3>Implantes Dentários</h3>
-                    <p>Recupere a funcionalidade e estética do seu sorriso com implantes modernos.</p>
-                </div>
-                <div class="servico-card">
-                    <h3>Tratamentos Preventivos</h3>
-                    <p>Aconselhamento e cuidados para evitar problemas bucais no futuro e manter sua saúde dental.</p>
+    <main id="conteudo-principal">
+        <!-- Hero -->
+        <section id="hero" class="relative pt-28 sm:pt-32 lg:pt-36 pb-16 lg:pb-24 overflow-hidden">
+            <div class="absolute top-0 right-0 -z-10 w-[520px] h-[520px] bg-sage-200/35 rounded-full blur-3xl translate-x-1/3 -translate-y-1/4 pointer-events-none"
+                aria-hidden="true"></div>
+            <div class="absolute bottom-0 left-0 -z-10 w-[400px] h-[400px] bg-warm-200/45 rounded-full blur-3xl -translate-x-1/3 translate-y-1/4 pointer-events-none"
+                aria-hidden="true"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+                    <!-- Coluna Texto -->
+                    <div class="lg:col-span-7 text-left">
+                        <div
+                            class="inline-flex items-center gap-2 bg-sage-100/80 border border-sage-200 text-sage-800 text-xs sm:text-sm font-medium px-3.5 py-1.5 rounded-full mb-5">
+                            <span class="w-2 h-2 rounded-full bg-sage-600" aria-hidden="true"></span>
+                            Particular e Reembolso · Centro, Taubaté/SP
+                        </div>
+
+                        <p class="text-sm sm:text-base font-semibold tracking-wide text-sage-700 mb-3">
+                            Dra. Ana Costa <span class="text-sage-400 mx-1.5">·</span> CRO-SP 000000
+                        </p>
+
+                        <h1
+                            class="font-serif text-4xl sm:text-5xl lg:text-[3.4rem] font-semibold text-sage-950 leading-[1.12] tracking-tight mb-6">
+                            Cuidando do seu sorriso com <span
+                                class="text-sage-700 italic font-normal">acolhimento</span>, ciência e precisão.
+                        </h1>
+
+                        <p class="text-sage-700 text-base sm:text-lg leading-relaxed mb-8 max-w-xl">
+                            Implantes, clareamento e estética dental em Taubaté com atendimento humanizado, planejamento
+                            digital e tempo de verdade para ouvir você — sem pressa e sem surpresas.
+                        </p>
+
+                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 mb-10">
+                            <a href="https://wa.me/5512990000000?text=Ol%C3%A1%2C%20Dra.%20Ana%21%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o."
+                                target="_blank" rel="noopener noreferrer"
+                                class="inline-flex items-center justify-center gap-2.5 bg-sage-800 hover:bg-sage-900 text-white font-semibold px-7 py-4 rounded-xl transition-all duration-300 shadow-md hover:shadow-lg text-sm sm:text-base group">
+                                <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor"
+                                    aria-hidden="true">
+                                    <path
+                                        d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.14.11-1.84-.12-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.29-5.07-4.49-.15-.2-1.21-1.61-1.21-3.07s.77-2.18 1.04-2.48c.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.6.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.49.22.57.34.07.13.07.72-.17 1.4z" />
+                                </svg>
+                                Agendar pelo WhatsApp
+                                <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5"
+                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                </svg>
+                            </a>
+                            <a href="#tratamentos"
+                                class="inline-flex items-center justify-center gap-2 border border-sage-300 hover:border-sage-600 hover:bg-white text-sage-900 font-semibold px-7 py-4 rounded-xl transition-all duration-300 text-sm sm:text-base bg-white/50">
+                                Conhecer Tratamentos
+                            </a>
+                        </div>
+
+                        <!-- Indicadores de confiança -->
+                        <div class="flex flex-wrap items-center gap-x-6 gap-y-4 pt-6 border-t border-sage-200/80">
+                            <div class="flex items-center gap-2.5">
+                                <div class="flex items-center gap-0.5 text-amber-500" aria-label="4,9 de 5 estrelas">
+                                    <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20" aria-hidden="true">
+                                        <path
+                                            d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.37 2.448a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.37-2.448a1 1 0 00-1.175 0l-3.37 2.448c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 00-.364-1.118L2.05 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.299-3.957z" />
+                                    </svg>
+                                    <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20" aria-hidden="true">
+                                        <path
+                                            d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.37 2.448a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.37-2.448a1 1 0 00-1.175 0l-3.37 2.448c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 00-.364-1.118L2.05 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.299-3.957z" />
+                                    </svg>
+                                    <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20" aria-hidden="true">
+                                        <path
+                                            d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.37 2.448a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.37-2.448a1 1 0 00-1.175 0l-3.37 2.448c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 00-.364-1.118L2.05 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.299-3.957z" />
+                                    </svg>
+                                    <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20" aria-hidden="true">
+                                        <path
+                                            d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.37 2.448a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.37-2.448a1 1 0 00-1.175 0l-3.37 2.448c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 00-.364-1.118L2.05 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.299-3.957z" />
+                                    </svg>
+                                    <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20" aria-hidden="true">
+                                        <path
+                                            d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.37 2.448a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.37-2.448a1 1 0 00-1.175 0l-3.37 2.448c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 00-.364-1.118L2.05 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.299-3.957z" />
+                                    </svg>
+                                </div>
+                                <span class="text-sm text-sage-800"><strong
+                                        class="font-semibold text-sage-950">4,9</strong> no Google</span>
+                            </div>
+
+                            <span class="hidden sm:inline-block h-5 w-px bg-sage-200" aria-hidden="true"></span>
+
+                            <div class="flex items-center gap-2 text-sm text-sage-700">
+                                <svg class="w-4 h-4 text-sage-600 shrink-0" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                    <path d="m9 12 2 2 4-4"></path>
+                                </svg>
+                                <span><strong class="font-semibold text-sage-950">+10 anos</strong> de experiência
+                                    clínica</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Coluna Imagem -->
+                    <div class="lg:col-span-5 relative">
+                        <div class="relative max-w-sm sm:max-w-md mx-auto">
+                            <div class="absolute inset-0 bg-sage-200/70 rounded-[2.25rem] rotate-3 -z-10 scale-[1.02]"
+                                aria-hidden="true"></div>
+                            <div
+                                class="rounded-[2.25rem] overflow-hidden shadow-xl border-4 border-white bg-sage-100 aspect-[3/4]">
+                                <img src="./assets/images/dra_ana_hero.jpeg"
+                                    alt="Dra. Ana Costa, cirurgiã-dentista, sorrindo em seu consultório em Taubaté"
+                                    width="600" height="800" loading="eager" fetchpriority="high"
+                                    class="w-full h-full object-cover object-top">
+                            </div>
+
+                            <!-- Selo flutuante fora do rosto -->
+                            <div
+                                class="absolute bottom-4 left-4 right-4 sm:right-auto sm:-left-6 sm:bottom-7 bg-white/95 backdrop-blur-md p-3.5 rounded-2xl shadow-lg border border-sage-100 flex items-center gap-3 max-w-[260px]">
+                                <div class="w-10 h-10 bg-sage-100 rounded-xl flex items-center justify-center text-sage-800 shrink-0"
+                                    aria-hidden="true">
+                                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <polyline points="12 6 12 12 16 14"></polyline>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="text-[10px] uppercase tracking-wider text-sage-600 font-bold">Hora Marcada
+                                    </p>
+                                    <p class="text-sm font-semibold text-sage-950 leading-snug">Consulta calma e
+                                        individualizada</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Seção Depoimentos -->
-    <section id="depoimentos">
-        <div class="container">
-            <h2>O que meus pacientes dizem</h2>
-            <div class="depoimentos-grid">
-                <div class="depoimento">
-                    <p>"A Dra. Ana transformou meu sorriso e me proporcionou uma experiência incrível. Super recomendo!"
+        <!-- Faixa de 4 Pilares -->
+        <section aria-label="Diferenciais do atendimento" class="py-12 bg-white border-y border-sage-200/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="flex items-start gap-4">
+                        <div class="p-3 bg-sage-50 text-sage-800 rounded-xl border border-sage-100 shrink-0"
+                            aria-hidden="true">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                                </path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h2 class="font-semibold text-sage-950 text-base">Atendimento Humanizado</h2>
+                            <p class="text-sm text-sage-600 mt-1 leading-relaxed">Escuta atenta e explicações claras em
+                                cada etapa do tratamento.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4">
+                        <div class="p-3 bg-sage-50 text-sage-800 rounded-xl border border-sage-100 shrink-0"
+                            aria-hidden="true">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                                <line x1="8" y1="21" x2="16" y2="21"></line>
+                                <line x1="12" y1="17" x2="12" y2="21"></line>
+                            </svg>
+                        </div>
+                        <div>
+                            <h2 class="font-semibold text-sage-950 text-base">Planejamento Digital</h2>
+                            <p class="text-sm text-sage-600 mt-1 leading-relaxed">Tecnologia que traz mais
+                                previsibilidade, precisão e conforto.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4">
+                        <div class="p-3 bg-sage-50 text-sage-800 rounded-xl border border-sage-100 shrink-0"
+                            aria-hidden="true">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                <path d="m9 12 2 2 4-4"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h2 class="font-semibold text-sage-950 text-base">Conforto e Segurança</h2>
+                            <p class="text-sm text-sage-600 mt-1 leading-relaxed">Cuidado especial com quem tem
+                                sensibilidade ou receio de dentista.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4">
+                        <div class="p-3 bg-sage-50 text-sage-800 rounded-xl border border-sage-100 shrink-0"
+                            aria-hidden="true">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z">
+                                </path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h2 class="font-semibold text-sage-950 text-base">Estética Natural</h2>
+                            <p class="text-sm text-sage-600 mt-1 leading-relaxed">Resultados harmônicos que preservam a
+                                identidade do seu sorriso.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sobre -->
+        <section id="sobre" class="py-20 lg:py-28 bg-warm-50 reveal-on-scroll">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                    <div class="lg:col-span-5 relative">
+                        <div class="relative max-w-md mx-auto">
+                            <div class="absolute inset-0 bg-sage-200/60 rounded-[2rem] -rotate-2 -z-10 scale-[1.02]"
+                                aria-hidden="true"></div>
+                            <div
+                                class="rounded-[2rem] overflow-hidden shadow-lg border-4 border-white bg-sage-100 aspect-[4/3]">
+                                <img src="./assets/images/dra_ana_sobre.jpeg"
+                                    alt="Dra. Ana Costa em seu consultório analisando um planejamento odontológico no tablet"
+                                    width="800" height="600" loading="lazy"
+                                    class="w-full h-full object-cover object-center">
+                            </div>
+                            <div
+                                class="absolute -bottom-3 -right-3 bg-sage-900 text-warm-50 text-xs font-semibold tracking-wide px-4 py-2 rounded-xl shadow-md border border-sage-700">
+                                CRO-SP 000000
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7">
+                        <span class="text-xs uppercase tracking-[0.18em] text-sage-600 font-bold mb-2.5 block">Sobre a
+                            Profissional</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-sage-950 leading-tight mb-6">
+                            Olá, é um prazer te receber aqui.
+                        </h2>
+
+                        <div class="space-y-4 text-sage-700 text-base sm:text-lg leading-relaxed max-w-prose">
+                            <p>
+                                Sou a Dra. Ana Costa e acredito que cuidar do sorriso vai muito além da técnica: envolve
+                                escuta genuína, respeito à sua história e tranquilidade do início ao fim.
+                            </p>
+                            <p>
+                                Com mais de 10 anos de experiência clínica em Taubaté, planejo cada tratamento de forma
+                                individualizada. Na consulta, explico todas as opções com clareza para que você tome
+                                decisões seguras — no seu ritmo e sem pressa.
+                            </p>
+                        </div>
+
+                        <ul class="mt-7 space-y-2.5 text-sm sm:text-base text-sage-800">
+                            <li class="flex items-center gap-3">
+                                <span class="w-1.5 h-1.5 rounded-full bg-champagne-500 shrink-0"
+                                    aria-hidden="true"></span>
+                                Cirurgiã-dentista com atuação em odontologia estética e preventiva
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <span class="w-1.5 h-1.5 rounded-full bg-champagne-500 shrink-0"
+                                    aria-hidden="true"></span>
+                                Especialização em Dentística e Reabilitação Oral
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <span class="w-1.5 h-1.5 rounded-full bg-champagne-500 shrink-0"
+                                    aria-hidden="true"></span>
+                                Atualização contínua em planejamento digital e implantes
+                            </li>
+                        </ul>
+
+                        <div
+                            class="grid grid-cols-2 sm:flex sm:items-center gap-8 mt-8 pt-7 border-t border-sage-200/80">
+                            <div>
+                                <span class="block font-serif text-2xl sm:text-3xl font-semibold text-sage-950">+10
+                                    anos</span>
+                                <span class="text-xs sm:text-sm text-sage-600 mt-0.5 block">de atuação clínica</span>
+                            </div>
+                            <span class="hidden sm:block h-10 w-px bg-sage-200" aria-hidden="true"></span>
+                            <div>
+                                <span class="block font-serif text-2xl sm:text-3xl font-semibold text-sage-950">1ª
+                                    consulta</span>
+                                <span class="text-xs sm:text-sm text-sage-600 mt-0.5 block">planejada com calma e
+                                    clareza</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-8">
+                            <a href="#pre-agendamento"
+                                class="inline-flex items-center gap-2 text-sage-800 font-semibold hover:text-sage-950 border-b-2 border-sage-300 hover:border-sage-800 pb-0.5 transition-colors">
+                                Quero agendar minha avaliação
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tratamentos (6 cards em grid 3x2 equilibrado) -->
+        <section id="tratamentos" class="py-20 lg:py-28 bg-white reveal-on-scroll">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-14">
+                    <span
+                        class="text-xs uppercase tracking-[0.18em] text-sage-600 font-bold mb-2.5 block">Especialidades</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-sage-950 mb-4">Tratamentos
+                        Odontológicos</h2>
+                    <p class="text-sage-600 text-base sm:text-lg leading-relaxed">
+                        Cada plano é definido após avaliação clínica individual, priorizando saúde bucal, conforto e
+                        harmonia natural.
                     </p>
-                    <div class="star">
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                    </div>
-                    <cite>Mariana S.</cite>
                 </div>
-                <div class="depoimento">
-                    <p>"Atendimento de excelência, cuidando de cada detalhe. Ana é uma profissional de confiança."</p>
-                    <div class="star">
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                    </div>
-                    <cite>João P.</cite>
-                </div>
-                <div class="depoimento">
-                    <p>"Excelente atendimento! Profissional super atenciosa e competente."</p>
-                    <div class="star">
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                    </div>
-                    <cite>Ana S.</cite>
-                </div>
-                <div class="depoimento">
-                    <p>"Ambiente agradável e um cuidado impecável com o sorriso."</p>
-                    <div class="star">
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                    </div>
-                    <cite>Marcos G.</cite>
-                </div>
-                <div class="depoimento">
-                    <p>"Melhor experiência que já tive em consultório odontológico!"</p>
-                    <div class="star">
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                    </div>
-                    <cite>Carla M.</cite>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- Seção Contato -->
-    <section id="contato">
-        <div class="container">
-            <h2>Entre em Contato</h2>
-            <p>Agende sua consulta ou tire suas dúvidas. Estamos aqui para ajudar!</p>
-            <div class="btn-secondary contato">
-                <a href="https://api.whatsapp.com/send?phone=5512123456789&text=Ol%C3%A1,%20vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20consulta.%20Poderiam%20me%20ajudar%20com%20mais%20informa%C3%A7%C3%B5es%20sobre%20os%20servi%C3%A7os%20e%20hor%C3%A1rios%20dispon%C3%ADveis?"
-                    target="_blank">Agende sua consulta</a>
-            </div>
-        </div>
-    </section>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Card 1 -->
+                    <article
+                        class="bg-warm-50 rounded-2xl p-6 sm:p-7 border border-sage-200/70 hover:border-sage-400 hover:shadow-md transition-all duration-300 flex flex-col justify-between group">
+                        <div>
+                            <div class="w-12 h-12 bg-sage-100 text-sage-800 rounded-xl flex items-center justify-center mb-5 group-hover:bg-sage-800 group-hover:text-white transition-colors duration-300"
+                                aria-hidden="true">
+                                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                    <path
+                                        d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <h3 class="font-serif text-xl font-semibold text-sage-950 mb-2.5">Odontologia Estética</h3>
+                            <p class="text-sage-700 text-sm leading-relaxed mb-4">
+                                Restaurações estéticas e facetas em resina ou cerâmica planejadas para harmonizar
+                                formato e cor de modo natural.
+                            </p>
+                            <p class="text-xs text-sage-600 mb-6"><strong class="text-sage-800">Indicado para:</strong>
+                                pequenas fraturas, desgastes e desarmonia no contorno dental.</p>
+                        </div>
+                        <a href="https://wa.me/5512990000000?text=Ol%C3%A1%2C%20Dra.%20Ana%21%20Gostaria%20de%20saber%20mais%20sobre%20Odontologia%20Est%C3%A9tica%20e%20Facetas."
+                            target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1.5 text-sage-800 font-semibold text-sm hover:text-sage-950 transition-colors w-fit">
+                            Consultar no WhatsApp
+                            <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                        </a>
+                    </article>
 
-    <footer>
-        <div class="container">
-            <div class="dados">
-                <span class="sign">Dra. Ana Costa</span>
-                <small>CRO 000000</small>
-                <div class="rede-social">
-                    <a class="rede"
-                        href="https://api.whatsapp.com/send?phone=5512123456789&text=Ol%C3%A1,%20vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20consulta.%20Poderiam%20me%20ajudar%20com%20mais%20informa%C3%A7%C3%B5es%20sobre%20os%20servi%C3%A7os%20e%20hor%C3%A1rios%20dispon%C3%ADveis?"
-                        target="_blank">
-                        <i class="fa-brands fa-whatsapp"></i>
-                    </a>
-                    <a class="rede" href="https://www.instagram.com" target="_blank">
-                        <i class="fa-brands fa-instagram"></i>
+                    <!-- Card 2 -->
+                    <article
+                        class="bg-warm-50 rounded-2xl p-6 sm:p-7 border border-sage-200/70 hover:border-sage-400 hover:shadow-md transition-all duration-300 flex flex-col justify-between group">
+                        <div>
+                            <div class="w-12 h-12 bg-sage-100 text-sage-800 rounded-xl flex items-center justify-center mb-5 group-hover:bg-sage-800 group-hover:text-white transition-colors duration-300"
+                                aria-hidden="true">
+                                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="9"></circle>
+                                    <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+                                    <line x1="9" y1="9" x2="9.01" y2="9"></line>
+                                    <line x1="15" y1="9" x2="15.01" y2="9"></line>
+                                </svg>
+                            </div>
+                            <h3 class="font-serif text-xl font-semibold text-sage-950 mb-2.5">Implantes Dentários</h3>
+                            <p class="text-sage-700 text-sm leading-relaxed mb-4">
+                                Reposição segura de um ou mais dentes perdidos, recuperando mastigação, conforto e
+                                segurança ao falar e sorrir.
+                            </p>
+                            <p class="text-xs text-sage-600 mb-6"><strong class="text-sage-800">Indicado para:</strong>
+                                ausências dentárias e próteses removíveis desconfortáveis.</p>
+                        </div>
+                        <a href="https://wa.me/5512990000000?text=Ol%C3%A1%2C%20Dra.%20Ana%21%20Gostaria%20de%20saber%20mais%20sobre%20Implantes%20Dent%C3%A1rios."
+                            target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1.5 text-sage-800 font-semibold text-sm hover:text-sage-950 transition-colors w-fit">
+                            Consultar no WhatsApp
+                            <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                        </a>
+                    </article>
+
+                    <!-- Card 3 -->
+                    <article
+                        class="bg-warm-50 rounded-2xl p-6 sm:p-7 border border-sage-200/70 hover:border-sage-400 hover:shadow-md transition-all duration-300 flex flex-col justify-between group">
+                        <div>
+                            <div class="w-12 h-12 bg-sage-100 text-sage-800 rounded-xl flex items-center justify-center mb-5 group-hover:bg-sage-800 group-hover:text-white transition-colors duration-300"
+                                aria-hidden="true">
+                                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="4"></circle>
+                                    <path
+                                        d="M12 2v2M12 20v2m-7.07-14.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2m-14.07 7.07 1.41-1.41m11.32-11.32 1.41-1.41">
+                                    </path>
+                                </svg>
+                            </div>
+                            <h3 class="font-serif text-xl font-semibold text-sage-950 mb-2.5">Clareamento Dental</h3>
+                            <p class="text-sage-700 text-sm leading-relaxed mb-4">
+                                Protocolos supervisionados em consultório ou caseiro, respeitando a estrutura dos dentes
+                                e controlando a sensibilidade.
+                            </p>
+                            <p class="text-xs text-sage-600 mb-6"><strong class="text-sage-800">Indicado para:</strong>
+                                amarelamento natural ou manchas superficiais.</p>
+                        </div>
+                        <a href="https://wa.me/5512990000000?text=Ol%C3%A1%2C%20Dra.%20Ana%21%20Gostaria%20de%20saber%20mais%20sobre%20Clareamento%20Dental."
+                            target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1.5 text-sage-800 font-semibold text-sm hover:text-sage-950 transition-colors w-fit">
+                            Consultar no WhatsApp
+                            <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                        </a>
+                    </article>
+
+                    <!-- Card 4 -->
+                    <article
+                        class="bg-warm-50 rounded-2xl p-6 sm:p-7 border border-sage-200/70 hover:border-sage-400 hover:shadow-md transition-all duration-300 flex flex-col justify-between group">
+                        <div>
+                            <div class="w-12 h-12 bg-sage-100 text-sage-800 rounded-xl flex items-center justify-center mb-5 group-hover:bg-sage-800 group-hover:text-white transition-colors duration-300"
+                                aria-hidden="true">
+                                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                    <path d="m9 12 2 2 4-4"></path>
+                                </svg>
+                            </div>
+                            <h3 class="font-serif text-xl font-semibold text-sage-950 mb-2.5">Prevenção e Limpeza</h3>
+                            <p class="text-sage-700 text-sm leading-relaxed mb-4">
+                                Profilaxia completa, remoção de tártaro e acompanhamento periódico para manter gengivas
+                                saudáveis e evitar tratamentos complexos.
+                            </p>
+                            <p class="text-xs text-sage-600 mb-6"><strong class="text-sage-800">Indicado para:</strong>
+                                check-ups semestrais e manutenção da saúde bucal.</p>
+                        </div>
+                        <a href="https://wa.me/5512990000000?text=Ol%C3%A1%2C%20Dra.%20Ana%21%20Gostaria%20de%20saber%20mais%20sobre%20Limpeza%20e%20Preven%C3%A7%C3%A3o."
+                            target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1.5 text-sage-800 font-semibold text-sm hover:text-sage-950 transition-colors w-fit">
+                            Consultar no WhatsApp
+                            <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                        </a>
+                    </article>
+
+                    <!-- Card 5 -->
+                    <article
+                        class="bg-warm-50 rounded-2xl p-6 sm:p-7 border border-sage-200/70 hover:border-sage-400 hover:shadow-md transition-all duration-300 flex flex-col justify-between group">
+                        <div>
+                            <div class="w-12 h-12 bg-sage-100 text-sage-800 rounded-xl flex items-center justify-center mb-5 group-hover:bg-sage-800 group-hover:text-white transition-colors duration-300"
+                                aria-hidden="true">
+                                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                                </svg>
+                            </div>
+                            <h3 class="font-serif text-xl font-semibold text-sage-950 mb-2.5">Bruxismo e Placas</h3>
+                            <p class="text-sage-700 text-sm leading-relaxed mb-4">
+                                Placas miorrelaxantes personalizadas para proteger os dentes do apertamento ou ranger e
+                                aliviar desconfortos musculares.
+                            </p>
+                            <p class="text-xs text-sage-600 mb-6"><strong class="text-sage-800">Indicado para:</strong>
+                                cansaço na mandíbula, sensibilidade e desgaste ao acordar.</p>
+                        </div>
+                        <a href="https://wa.me/5512990000000?text=Ol%C3%A1%2C%20Dra.%20Ana%21%20Gostaria%20de%20saber%20mais%20sobre%20Tratamento%20de%20Bruxismo%20e%20Placas."
+                            target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1.5 text-sage-800 font-semibold text-sm hover:text-sage-950 transition-colors w-fit">
+                            Consultar no WhatsApp
+                            <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                        </a>
+                    </article>
+
+                    <!-- Card 6 -->
+                    <article
+                        class="bg-warm-50 rounded-2xl p-6 sm:p-7 border border-sage-200/70 hover:border-sage-400 hover:shadow-md transition-all duration-300 flex flex-col justify-between group">
+                        <div>
+                            <div class="w-12 h-12 bg-sage-100 text-sage-800 rounded-xl flex items-center justify-center mb-5 group-hover:bg-sage-800 group-hover:text-white transition-colors duration-300"
+                                aria-hidden="true">
+                                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                                    <polyline points="2 17 12 22 22 17"></polyline>
+                                    <polyline points="2 12 12 17 22 12"></polyline>
+                                </svg>
+                            </div>
+                            <h3 class="font-serif text-xl font-semibold text-sage-950 mb-2.5">Alinhadores Invisíveis
+                            </h3>
+                            <p class="text-sage-700 text-sm leading-relaxed mb-4">
+                                Ortodontia discreta, removível e confortável para alinhar os dentes com mais praticidade
+                                na rotina adulta.
+                            </p>
+                            <p class="text-xs text-sage-600 mb-6"><strong class="text-sage-800">Indicado para:</strong>
+                                quem busca corrigir o alinhamento sem bráquetes metálicos.</p>
+                        </div>
+                        <a href="https://wa.me/5512990000000?text=Ol%C3%A1%2C%20Dra.%20Ana%21%20Gostaria%20de%20saber%20mais%20sobre%20Alinhadores%20Invis%C3%ADveis."
+                            target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1.5 text-sage-800 font-semibold text-sm hover:text-sage-950 transition-colors w-fit">
+                            Consultar no WhatsApp
+                            <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                        </a>
+                    </article>
+                </div>
+
+                <!-- Faixa de escape -->
+                <div
+                    class="mt-10 bg-sage-50 border border-sage-200/80 rounded-2xl p-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+                    <div>
+                        <h3 class="font-semibold text-sage-950 text-base">Não encontrou o tratamento que procura?</h3>
+                        <p class="text-sm text-sage-600 mt-0.5">Me conte o que você precisa — posso orientar o melhor
+                            caminho em uma conversa rápida.</p>
+                    </div>
+                    <a href="#pre-agendamento"
+                        class="shrink-0 inline-flex items-center gap-2 bg-white hover:bg-sage-900 hover:text-white text-sage-900 border border-sage-300 hover:border-sage-900 font-semibold text-sm px-5 py-2.5 rounded-xl transition-colors">
+                        Enviar mensagem
                     </a>
                 </div>
             </div>
-            <div class="container-contatos">
-                <div class="contato-list">
-                    <h3>Contatos</h3>
-                    <a class="contato"
-                        href="https://api.whatsapp.com/send?phone=5512123456789&text=Ol%C3%A1,%20vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20consulta.%20Poderiam%20me%20ajudar%20com%20mais%20informa%C3%A7%C3%B5es%20sobre%20os%20servi%C3%A7os%20e%20hor%C3%A1rios%20dispon%C3%ADveis?"
-                        target="_blank">
-                        <i class="fa-brands fa-whatsapp"></i>
-                        <span>(12) 91234-56789</span>
-                    </a>
-                    <a class="contato" href="mailto:contato@anacosta.com.br" target="_blank">
-                        <i class="fa-solid fa-at"></i>
-                        <span>contato@anacosta.com.br</span>
-                    </a>
-                    <a class="contato" href="tel:(12)1234-56789" target="_blank">
-                        <i class="fa-solid fa-phone"></i>
-                        <span>(12) 1234-56789</span>
-                    </a>
+        </section>
+
+        <!-- O Consultório + Como Funciona a 1ª Consulta -->
+        <section id="consultorio" class="py-20 lg:py-28 bg-sage-50 reveal-on-scroll">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-12 gap-12 items-center">
+                    <div class="lg:col-span-5 order-2 lg:order-1">
+                        <span class="text-xs uppercase tracking-[0.18em] text-sage-600 font-bold mb-2.5 block">Estrutura
+                            &amp; Tecnologia</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-sage-950 leading-tight mb-5">
+                            Um consultório pensado para você ficar à vontade
+                        </h2>
+                        <p class="text-sage-700 text-base leading-relaxed mb-7">
+                            Ambiente claro, tons suaves e madeira natural criam uma atmosfera tranquila, longe daquela
+                            sensação fria de clínica hospitalar. Tudo integrado a equipamentos modernos para
+                            diagnósticos precisos e menos tempo de cadeira.
+                        </p>
+
+                        <ul class="space-y-3.5 text-sm sm:text-base text-sage-800">
+                            <li class="flex items-start gap-3">
+                                <span class="p-1 bg-sage-200 text-sage-900 rounded-lg shrink-0 mt-0.5"
+                                    aria-hidden="true">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </span>
+                                <span>Planejamento digital e apresentação visual do seu plano</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="p-1 bg-sage-200 text-sage-900 rounded-lg shrink-0 mt-0.5"
+                                    aria-hidden="true">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </span>
+                                <span>Protocolos rigorosos de biossegurança e esterilização</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="p-1 bg-sage-200 text-sage-900 rounded-lg shrink-0 mt-0.5"
+                                    aria-hidden="true">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </span>
+                                <span>Cadeira ergonômica confortável e iluminação natural</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="p-1 bg-sage-200 text-sage-900 rounded-lg shrink-0 mt-0.5"
+                                    aria-hidden="true">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </span>
+                                <span>Localização prática no Centro de Taubaté/SP</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="lg:col-span-7 order-1 lg:order-2">
+                        <div
+                            class="relative rounded-3xl overflow-hidden shadow-xl border-4 border-white bg-sage-100 aspect-[4/3]">
+                            <img src="./assets/images/consultorio_ana_costa.jpeg"
+                                alt="Interior moderno do consultório com parede verde-sálvia, painel ripado de madeira e cadeira odontológica"
+                                width="960" height="720" loading="lazy"
+                                class="w-full h-full object-cover object-center">
+                        </div>
+                    </div>
                 </div>
-                <div class="contato-list">
-                    <h3>Consultório</h3>
-                    <a class="contato" href="https://maps.app.goo.gl/AEHcQbSNnqcRJVjYA" target="_blank">
-                        <i class="fa-solid fa-location-dot"></i>
-                        <span>Rua Exemplo, 123, Centro - Taubaté/SP</span>
-                    </a>
+
+                <!-- 3 passos da primeira consulta -->
+                <div class="mt-20 pt-14 border-t border-sage-200/80">
+                    <div class="text-center max-w-2xl mx-auto mb-10">
+                        <span class="text-xs uppercase tracking-[0.18em] text-sage-600 font-bold mb-2 block">Sem Pressa,
+                            Sem Surpresas</span>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-sage-950">Como funciona a primeira
+                            consulta</h3>
+                    </div>
+
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="bg-white rounded-2xl p-6 border border-sage-200/70">
+                            <span class="font-serif text-3xl font-semibold text-champagne-500">01</span>
+                            <h4 class="font-semibold text-sage-950 text-lg mt-3 mb-2">Conversa e escuta</h4>
+                            <p class="text-sm text-sage-600 leading-relaxed">Antes de qualquer procedimento, ouço suas
+                                queixas, objetivos e histórico — inclusive se houver receio de dentista.</p>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-6 border border-sage-200/70">
+                            <span class="font-serif text-3xl font-semibold text-champagne-500">02</span>
+                            <h4 class="font-semibold text-sage-950 text-lg mt-3 mb-2">Avaliação detalhada</h4>
+                            <p class="text-sm text-sage-600 leading-relaxed">Exame clínico completo e, quando
+                                necessário, solicitação de exames digitais para um diagnóstico seguro e preciso.</p>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-6 border border-sage-200/70">
+                            <span class="font-serif text-3xl font-semibold text-champagne-500">03</span>
+                            <h4 class="font-semibold text-sage-950 text-lg mt-3 mb-2">Plano claro e transparente</h4>
+                            <p class="text-sm text-sage-600 leading-relaxed">Você recebe as opções de tratamento
+                                explicadas com calma, prazos estimados e orçamento transparente para decidir no seu
+                                tempo.</p>
+                        </div>
+                    </div>
                 </div>
             </div>
-        </div>
-        <div class="container-copy">
-            <p>&copy; 2025 Dra. Ana Costa - Odontologia | Todos os direitos reservados.</p>
+        </section>
+
+        <!-- Depoimentos (6 cards equilibrados no estilo Google) -->
+        <section id="depoimentos" class="py-20 lg:py-28 bg-white reveal-on-scroll">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-14">
+                    <span
+                        class="text-xs uppercase tracking-[0.18em] text-sage-600 font-bold mb-2.5 block">Depoimentos</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-sage-950 mb-4">O que meus pacientes
+                        dizem</h2>
+                    <div
+                        class="inline-flex items-center gap-2 bg-warm-50 text-sage-800 border border-sage-200 px-3.5 py-1.5 rounded-full text-xs font-semibold">
+                        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                            <path fill="#4285F4"
+                                d="M23.52 12.27c0-.85-.08-1.68-.22-2.48H12v4.69h6.46a5.52 5.52 0 0 1-2.4 3.62v3h3.88c2.27-2.09 3.58-5.17 3.58-8.83z" />
+                            <path fill="#34A853"
+                                d="M12 24c3.24 0 5.95-1.07 7.94-2.9l-3.88-3c-1.07.72-2.44 1.15-4.06 1.15-3.13 0-5.78-2.11-6.73-4.96H1.27v3.11A12 12 0 0 0 12 24z" />
+                            <path fill="#FBBC05"
+                                d="M5.27 14.29a7.2 7.2 0 0 1 0-4.58V6.6H1.27a12 12 0 0 0 0 10.8l4-3.11z" />
+                            <path fill="#EA4335"
+                                d="M12 4.75c1.76 0 3.34.6 4.58 1.79l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.27 6.6l4 3.11c.95-2.85 3.6-4.96 6.73-4.96z" />
+                        </svg>
+                        <span>4,9 / 5 no Google Avaliações</span>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Review 1 -->
+                    <article class="bg-warm-50 rounded-2xl p-6 border border-sage-200/70 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center gap-0.5 text-amber-500" aria-label="5 de 5 estrelas">
+                                    <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20" aria-hidden="true">
+                                        <path
+                                            d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.37 2.448a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.37-2.448a1 1 0 00-1.175 0l-3.37 2.448c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 00-.364-1.118L2.05 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.299-3.957z" />
+                                    </svg>
+                                    <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20" aria-hidden="true">
+                                        <path
+                                            d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.37 2.448a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.37-2.448a1 1 0 00-1.175 0l-3.37 2.448c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 00-.364-1.118L2.05 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.299-3.957z" />
+                                    </svg>
+                                    <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20" aria-hidden="true">
+                                        <path
+                                            d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.37 2.448a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.37-2.448a1 1 0 00-1.175 0l-3.37 2.448c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 00-.364-1.118L2.05 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.299-3.957z" />
+                                    </svg>
+                                    <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20" aria-hidden="true">
+                                        <path
+                                            d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.37 2.448a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.37-2.448a1 1 0 00-1.175 0l-3.37 2.448c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 00-.364-1.118L2.05 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.299-3.957z" />
+                                    </svg>
+                                    <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20" aria-hidden="true">
+                                        <path
+                                            d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.37 2.448a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.37-2.448a1 1 0 00-1.175 0l-3.37 2.448c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 00-.364-1.118L2.05 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.299-3.957z" />
+                                    </svg>
+                                </div>
+                                <span class="text-xs text-sage-500">há 1 mês</span>
+                            </div>
+                            <p class="text-sage-700 text-sm leading-relaxed mb-6">
+                                "Fiz clareamento e limpeza com a Dra. Ana e foi a melhor experiência que já tive em
+                                consultório. Tudo explicado com calma e praticamente nenhuma sensibilidade."
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-3 pt-4 border-t border-sage-200/70">
+                            <div class="w-10 h-10 rounded-full bg-sage-200 flex items-center justify-center font-semibold text-sage-900 text-sm shrink-0"
+                                aria-hidden="true">MC</div>
+                            <div>
+                                <p class="font-semibold text-sage-950 text-sm">Mariana Castilho</p>
+                                <p class="text-xs text-sage-600">Clareamento e prevenção</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Review 2 -->
+                    <article class="bg-warm-50 rounded-2xl p-6 border border-sage-200/70 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center gap-0.5 text-amber-500" aria-label="5 de 5 estrelas">
+                                    <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20" aria-hidden="true">
+                                        <path
+                                            d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.37 2.448a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.37-2.448a1 1 0 00-1.175 0l-3.37 2.448c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 00-.364-1.118L2.05 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.299-3.957z" />
+                                    </svg>
+                                    <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20" aria-hidden="true">
+                                        <path
+                                            d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.37 2.448a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.37-2.448a1 1 0 00-1.175 0l-3.37 2.448c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 00-.364-1.118L2.05 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.299-3.957z" />
+                                    </svg>
+                                    <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20" aria-hidden="true">
+                                        <path
+                                            d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.37 2.448a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.37-2.448a1 1 0 00-1.175 0l-3.37 2.448c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 00-.364-1.118L2.05 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.299-3.957z" />
+                                    </svg>
+                                    <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20" aria-hidden="true">
+                                        <path
+                                            d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.37 2.448a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.37-2.448a1 1 0 00-1.175 0l-3.37 2.448c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 00-.364-1.118L2.05 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.299-3.957z" />
+                                    </svg>
+                                    <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20" aria-hidden="true">
+                                        <path
+                                            d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.37 2.448a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.37-2.448a1 1 0 00-1.175 0l-3.37 2.448c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 00-.364-1.118L2.05 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.299-3.957z" />
+                                    </svg>
+                                </div>
+                                <span class="text-xs text-sage-500">há 2 meses</span>
+                            </div>
+                            <p class="text-sage-700 text-sm leading-relaxed mb-6">
+                                "Tinha bastante receio de fazer implante, mas desde a primeira conversa ela passou muita
+                                segurança. O acompanhamento pós-procedimento fez toda a diferença."
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-3 pt-4 border-t border-sage-200/70">
+                            <div class="w-10 h-10 rounded-full bg-sage-200 flex items-center justify-center font-semibold text-sage-900 text-sm shrink-0"
+                                aria-hidden="true">JP</div>
+                            <div>
+                                <p class="font-semibold text-sage-950 text-sm">João Pedro Silveira</p>
+                                <p class="text-xs text-sage-600">Implante dentário</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Review 3 -->
+                    <article class="bg-warm-50 rounded-2xl p-6 border border-sage-200/70 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center gap-0.5 text-amber-500" aria-label="5 de 5 estrelas">
+                                    <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20" aria-hidden="true">
+                                        <path
+                                            d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.37 2.448a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.37-2.448a1 1 0 00-1.175 0l-3.37 2.448c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 00-.364-1.118L2.05 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.299-3.957z" />
+                                    </svg>
+                                    <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20" aria-hidden="true">
+                                        <path
+                                            d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.37 2.448a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.37-2.448a1 1 0 00-1.175 0l-3.37 2.448c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 00-.364-1.118L2.05 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.299-3.957z" />
+                                    </svg>
+                                    <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20" aria-hidden="true">
+                                        <path
+                                            d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.37 2.448a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.37-2.448a1 1 0 00-1.175 0l-3.37 2.448c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 00-.364-1.118L2.05 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.299-3.957z" />
+                                    </svg>
+                                    <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20" aria-hidden="true">
+                                        <path
+                                            d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.37 2.448a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.37-2.448a1 1 0 00-1.175 0l-3.37 2.448c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 00-.364-1.118L2.05 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.299-3.957z" />
+                                    </svg>
+                                    <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20" aria-hidden="true">
+                                        <path
+                                            d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.37 2.448a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.37-2.448a1 1 0 00-1.175 0l-3.37 2.448c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 00-.364-1.118L2.05 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.299-3.957z" />
+                                    </svg>
+                                </div>
+                                <span class="text-xs text-sage-500">há 3 meses</span>
+                            </div>
+                            <p class="text-sage-700 text-sm leading-relaxed mb-6">
+                                "Queria um resultado discreto nas restaurações e facetas em resina. Ficou super natural
+                                — todo mundo elogia e nem percebe que foi feito."
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-3 pt-4 border-t border-sage-200/70">
+                            <div class="w-10 h-10 rounded-full bg-sage-200 flex items-center justify-center font-semibold text-sage-900 text-sm shrink-0"
+                                aria-hidden="true">BF</div>
+                            <div>
+                                <p class="font-semibold text-sage-950 text-sm">Beatriz Ferreira</p>
+                                <p class="text-xs text-sage-600">Odontologia estética</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Review 4 -->
+                    <article class="bg-warm-50 rounded-2xl p-6 border border-sage-200/70 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center gap-0.5 text-amber-500" aria-label="5 de 5 estrelas">
+                                    <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20" aria-hidden="true">
+                                        <path
+                                            d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.37 2.448a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.37-2.448a1 1 0 00-1.175 0l-3.37 2.448c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 00-.364-1.118L2.05 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.299-3.957z" />
+                                    </svg>
+                                    <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20" aria-hidden="true">
+                                        <path
+                                            d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.37 2.448a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.37-2.448a1 1 0 00-1.175 0l-3.37 2.448c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 00-.364-1.118L2.05 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.299-3.957z" />
+                                    </svg>
+                                    <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20" aria-hidden="true">
+                                        <path
+                                            d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.37 2.448a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.37-2.448a1 1 0 00-1.175 0l-3.37 2.448c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 00-.364-1.118L2.05 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.299-3.957z" />
+                                    </svg>
+                                    <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20" aria-hidden="true">
+                                        <path
+                                            d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.37 2.448a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.37-2.448a1 1 0 00-1.175 0l-3.37 2.448c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 00-.364-1.118L2.05 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.299-3.957z" />
+                                    </svg>
+                                    <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20" aria-hidden="true">
+                                        <path
+                                            d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.37 2.448a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.37-2.448a1 1 0 00-1.175 0l-3.37 2.448c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 00-.364-1.118L2.05 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.299-3.957z" />
+                                    </svg>
+                                </div>
+                                <span class="text-xs text-sage-500">há 4 meses</span>
+                            </div>
+                            <p class="text-sage-700 text-sm leading-relaxed mb-6">
+                                "Acordava com dor na mandíbula por conta do bruxismo. A placa feita sob medida resolveu
+                                muito rápido e o ambiente do consultório é muito agradável."
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-3 pt-4 border-t border-sage-200/70">
+                            <div class="w-10 h-10 rounded-full bg-sage-200 flex items-center justify-center font-semibold text-sage-900 text-sm shrink-0"
+                                aria-hidden="true">MG</div>
+                            <div>
+                                <p class="font-semibold text-sage-950 text-sm">Marcos Guimarães</p>
+                                <p class="text-xs text-sage-600">Placa de bruxismo</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Review 5 -->
+                    <article class="bg-warm-50 rounded-2xl p-6 border border-sage-200/70 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center gap-0.5 text-amber-500" aria-label="5 de 5 estrelas">
+                                    <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20" aria-hidden="true">
+                                        <path
+                                            d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.37 2.448a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.37-2.448a1 1 0 00-1.175 0l-3.37 2.448c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 00-.364-1.118L2.05 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.299-3.957z" />
+                                    </svg>
+                                    <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20" aria-hidden="true">
+                                        <path
+                                            d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.37 2.448a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.37-2.448a1 1 0 00-1.175 0l-3.37 2.448c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 00-.364-1.118L2.05 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.299-3.957z" />
+                                    </svg>
+                                    <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20" aria-hidden="true">
+                                        <path
+                                            d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.37 2.448a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.37-2.448a1 1 0 00-1.175 0l-3.37 2.448c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 00-.364-1.118L2.05 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.299-3.957z" />
+                                    </svg>
+                                    <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20" aria-hidden="true">
+                                        <path
+                                            d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.37 2.448a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.37-2.448a1 1 0 00-1.175 0l-3.37 2.448c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 00-.364-1.118L2.05 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.299-3.957z" />
+                                    </svg>
+                                    <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20" aria-hidden="true">
+                                        <path
+                                            d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.37 2.448a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.37-2.448a1 1 0 00-1.175 0l-3.37 2.448c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 00-.364-1.118L2.05 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.299-3.957z" />
+                                    </svg>
+                                </div>
+                                <span class="text-xs text-sage-500">há 5 meses</span>
+                            </div>
+                            <p class="text-sage-700 text-sm leading-relaxed mb-6">
+                                "Iniciei meu tratamento com alinhadores invisíveis e amei o acompanhamento. Pontualidade
+                                impecável e atendimento extremamente atencioso."
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-3 pt-4 border-t border-sage-200/70">
+                            <div class="w-10 h-10 rounded-full bg-sage-200 flex items-center justify-center font-semibold text-sage-900 text-sm shrink-0"
+                                aria-hidden="true">CM</div>
+                            <div>
+                                <p class="font-semibold text-sage-950 text-sm">Carla Mendes</p>
+                                <p class="text-xs text-sage-600">Alinhadores invisíveis</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Review 6 -->
+                    <article class="bg-warm-50 rounded-2xl p-6 border border-sage-200/70 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center gap-0.5 text-amber-500" aria-label="5 de 5 estrelas">
+                                    <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20" aria-hidden="true">
+                                        <path
+                                            d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.37 2.448a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.37-2.448a1 1 0 00-1.175 0l-3.37 2.448c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 00-.364-1.118L2.05 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.299-3.957z" />
+                                    </svg>
+                                    <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20" aria-hidden="true">
+                                        <path
+                                            d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.37 2.448a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.37-2.448a1 1 0 00-1.175 0l-3.37 2.448c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 00-.364-1.118L2.05 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.299-3.957z" />
+                                    </svg>
+                                    <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20" aria-hidden="true">
+                                        <path
+                                            d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.37 2.448a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.37-2.448a1 1 0 00-1.175 0l-3.37 2.448c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 00-.364-1.118L2.05 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.299-3.957z" />
+                                    </svg>
+                                    <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20" aria-hidden="true">
+                                        <path
+                                            d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.37 2.448a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.37-2.448a1 1 0 00-1.175 0l-3.37 2.448c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 00-.364-1.118L2.05 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.299-3.957z" />
+                                    </svg>
+                                    <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20" aria-hidden="true">
+                                        <path
+                                            d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.37 2.448a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.37-2.448a1 1 0 00-1.175 0l-3.37 2.448c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 00-.364-1.118L2.05 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.299-3.957z" />
+                                    </svg>
+                                </div>
+                                <span class="text-xs text-sage-500">há 6 meses</span>
+                            </div>
+                            <p class="text-sage-700 text-sm leading-relaxed mb-6">
+                                "Fazia anos que eu não ia ao dentista. Fui super bem recebido, sem julgamentos, e saí
+                                com um plano claro para cuidar da minha saúde bucal."
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-3 pt-4 border-t border-sage-200/70">
+                            <div class="w-10 h-10 rounded-full bg-sage-200 flex items-center justify-center font-semibold text-sage-900 text-sm shrink-0"
+                                aria-hidden="true">RO</div>
+                            <div>
+                                <p class="font-semibold text-sage-950 text-sm">Rafael Oliveira</p>
+                                <p class="text-xs text-sage-600">Avaliação preventiva</p>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section id="faq" class="py-20 lg:py-28 bg-warm-50 reveal-on-scroll">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-12 gap-12 items-start">
+                    <div class="lg:col-span-5 lg:sticky lg:top-28">
+                        <span class="text-xs uppercase tracking-[0.18em] text-sage-600 font-bold mb-2.5 block">Dúvidas
+                            Frequentes</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-sage-950 leading-tight mb-4">
+                            Perguntas que costumam surgir antes da consulta
+                        </h2>
+                        <p class="text-sage-700 text-base leading-relaxed mb-6">
+                            Se preferir tirar alguma dúvida específica sobre o seu caso antes de agendar, estou
+                            disponível pelo WhatsApp.
+                        </p>
+                        <a href="#pre-agendamento"
+                            class="inline-flex items-center gap-2 text-sage-800 font-semibold hover:text-sage-950 border-b-2 border-sage-300 hover:border-sage-800 pb-0.5 transition-colors">
+                            Ir para o pré-agendamento
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </a>
+                    </div>
+
+                    <div class="lg:col-span-7 space-y-3.5">
+                        <details class="faq-item bg-white border border-sage-200/80 rounded-2xl overflow-hidden group"
+                            open>
+                            <summary
+                                class="flex items-center justify-between gap-4 px-6 py-5 cursor-pointer list-none font-semibold text-sage-950 text-base hover:bg-sage-50/60 transition-colors">
+                                <span>Você atende convênios odontológicos?</span>
+                                <span
+                                    class="faq-icon shrink-0 w-8 h-8 rounded-full bg-sage-100 text-sage-800 flex items-center justify-center transition-transform duration-300"
+                                    aria-hidden="true">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    </svg>
+                                </span>
+                            </summary>
+                            <div class="px-6 pb-5 text-sm sm:text-base text-sage-700 leading-relaxed">
+                                Os atendimentos são particulares, o que permite dedicar mais tempo e materiais
+                                selecionados a cada paciente. Emito nota fiscal e documentação necessária para você
+                                solicitar reembolso junto ao seu plano, caso ele ofereça essa modalidade.
+                            </div>
+                        </details>
+
+                        <details class="faq-item bg-white border border-sage-200/80 rounded-2xl overflow-hidden group">
+                            <summary
+                                class="flex items-center justify-between gap-4 px-6 py-5 cursor-pointer list-none font-semibold text-sage-950 text-base hover:bg-sage-50/60 transition-colors">
+                                <span>Quais são as formas de pagamento?</span>
+                                <span
+                                    class="faq-icon shrink-0 w-8 h-8 rounded-full bg-sage-100 text-sage-800 flex items-center justify-center transition-transform duration-300"
+                                    aria-hidden="true">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    </svg>
+                                </span>
+                            </summary>
+                            <div class="px-6 pb-5 text-sm sm:text-base text-sage-700 leading-relaxed">
+                                Aceito Pix, cartão de débito e crédito, além de opções de parcelamento definidas de
+                                acordo com o plano de tratamento apresentado na avaliação.
+                            </div>
+                        </details>
+
+                        <details class="faq-item bg-white border border-sage-200/80 rounded-2xl overflow-hidden group">
+                            <summary
+                                class="flex items-center justify-between gap-4 px-6 py-5 cursor-pointer list-none font-semibold text-sage-950 text-base hover:bg-sage-50/60 transition-colors">
+                                <span>Clareamento dental causa sensibilidade?</span>
+                                <span
+                                    class="faq-icon shrink-0 w-8 h-8 rounded-full bg-sage-100 text-sage-800 flex items-center justify-center transition-transform duration-300"
+                                    aria-hidden="true">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    </svg>
+                                </span>
+                            </summary>
+                            <div class="px-6 pb-5 text-sm sm:text-base text-sage-700 leading-relaxed">
+                                Algumas pessoas sentem sensibilidade temporária. Por isso, avalio previamente a condição
+                                dos dentes e ajusto a concentração do gel e o uso de dessensibilizantes para tornar o
+                                processo o mais confortável possível.
+                            </div>
+                        </details>
+
+                        <details class="faq-item bg-white border border-sage-200/80 rounded-2xl overflow-hidden group">
+                            <summary
+                                class="flex items-center justify-between gap-4 px-6 py-5 cursor-pointer list-none font-semibold text-sage-950 text-base hover:bg-sage-50/60 transition-colors">
+                                <span>Tenho medo de dentista. Como funciona o atendimento?</span>
+                                <span
+                                    class="faq-icon shrink-0 w-8 h-8 rounded-full bg-sage-100 text-sage-800 flex items-center justify-center transition-transform duration-300"
+                                    aria-hidden="true">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    </svg>
+                                </span>
+                            </summary>
+                            <div class="px-6 pb-5 text-sm sm:text-base text-sage-700 leading-relaxed">
+                                Você pode avisar logo no agendamento. Agendo com margem extra de tempo, explico cada
+                                passo antes de começar, combinamos um sinal de pausa e conduzimos tudo no seu ritmo, sem
+                                pressa.
+                            </div>
+                        </details>
+
+                        <details class="faq-item bg-white border border-sage-200/80 rounded-2xl overflow-hidden group">
+                            <summary
+                                class="flex items-center justify-between gap-4 px-6 py-5 cursor-pointer list-none font-semibold text-sage-950 text-base hover:bg-sage-50/60 transition-colors">
+                                <span>Com que frequência devo fazer limpeza dental?</span>
+                                <span
+                                    class="faq-icon shrink-0 w-8 h-8 rounded-full bg-sage-100 text-sage-800 flex items-center justify-center transition-transform duration-300"
+                                    aria-hidden="true">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    </svg>
+                                </span>
+                            </summary>
+                            <div class="px-6 pb-5 text-sm sm:text-base text-sage-700 leading-relaxed">
+                                Em geral, recomenda-se a profilaxia a cada 6 meses, mas o intervalo ideal varia de
+                                acordo com a saúde gengival, acúmulo de tártaro e histórico de cada paciente.
+                            </div>
+                        </details>
+
+                        <details class="faq-item bg-white border border-sage-200/80 rounded-2xl overflow-hidden group">
+                            <summary
+                                class="flex items-center justify-between gap-4 px-6 py-5 cursor-pointer list-none font-semibold text-sage-950 text-base hover:bg-sage-50/60 transition-colors">
+                                <span>Você atende urgências no mesmo dia?</span>
+                                <span
+                                    class="faq-icon shrink-0 w-8 h-8 rounded-full bg-sage-100 text-sage-800 flex items-center justify-center transition-transform duration-300"
+                                    aria-hidden="true">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    </svg>
+                                </span>
+                            </summary>
+                            <div class="px-6 pb-5 text-sm sm:text-base text-sage-700 leading-relaxed">
+                                Sempre que há encaixe na agenda, priorizo casos de dor aguda ou fratura dental. Envie
+                                uma mensagem pelo WhatsApp informando o ocorrido para verificar disponibilidade
+                                imediata.
+                            </div>
+                        </details>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pré-Agendamento Interativo + Contato -->
+        <section id="pre-agendamento" class="py-20 lg:py-28 bg-sage-900 text-warm-50 reveal-on-scroll">
+            <div id="contato" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-24">
+                <div class="grid lg:grid-cols-12 gap-12 lg:gap-14 items-start">
+                    <!-- Coluna Contato / Endereço -->
+                    <div class="lg:col-span-5">
+                        <span
+                            class="text-xs uppercase tracking-[0.18em] text-sage-300 font-bold mb-2.5 block">Agendamento
+                            &amp; Contato</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-white leading-tight mb-5">
+                            Vamos cuidar do seu sorriso?
+                        </h2>
+                        <p class="text-sage-200 text-base leading-relaxed mb-8">
+                            Escolha o motivo e o melhor período ao lado para já enviar a mensagem pronta pelo WhatsApp —
+                            ou fale comigo diretamente pelos canais abaixo.
+                        </p>
+
+                        <div class="space-y-4">
+                            <a href="https://wa.me/5512990000000" target="_blank" rel="noopener noreferrer"
+                                class="flex items-start gap-3.5 text-sage-100 hover:text-white transition-colors group">
+                                <span
+                                    class="p-2.5 rounded-xl bg-sage-800 border border-sage-700 group-hover:border-sage-500 transition-colors shrink-0"
+                                    aria-hidden="true">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                                        <path
+                                            d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.14.11-1.84-.12-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.29-5.07-4.49-.15-.2-1.21-1.61-1.21-3.07s.77-2.18 1.04-2.48c.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.6.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.49.22.57.34.07.13.07.72-.17 1.4z" />
+                                    </svg>
+                                </span>
+                                <span>
+                                    <span
+                                        class="block text-xs text-sage-300 uppercase tracking-wider font-semibold">WhatsApp</span>
+                                    <span class="text-base font-medium">(12) 99000-0000</span>
+                                </span>
+                            </a>
+
+                            <a href="tel:+551236000000"
+                                class="flex items-start gap-3.5 text-sage-100 hover:text-white transition-colors group">
+                                <span
+                                    class="p-2.5 rounded-xl bg-sage-800 border border-sage-700 group-hover:border-sage-500 transition-colors shrink-0"
+                                    aria-hidden="true">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path
+                                            d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z">
+                                        </path>
+                                    </svg>
+                                </span>
+                                <span>
+                                    <span
+                                        class="block text-xs text-sage-300 uppercase tracking-wider font-semibold">Recepção
+                                        (Fixo)</span>
+                                    <span class="text-base font-medium">(12) 3600-0000</span>
+                                </span>
+                            </a>
+
+                            <a href="mailto:contato@anacosta.com.br"
+                                class="flex items-start gap-3.5 text-sage-100 hover:text-white transition-colors group">
+                                <span
+                                    class="p-2.5 rounded-xl bg-sage-800 border border-sage-700 group-hover:border-sage-500 transition-colors shrink-0"
+                                    aria-hidden="true">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path
+                                            d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z">
+                                        </path>
+                                        <polyline points="22,6 12,13 2,6"></polyline>
+                                    </svg>
+                                </span>
+                                <span>
+                                    <span
+                                        class="block text-xs text-sage-300 uppercase tracking-wider font-semibold">E-mail</span>
+                                    <span class="text-base font-medium">contato@anacosta.com.br</span>
+                                </span>
+                            </a>
+
+                            <div class="pt-5 mt-5 border-t border-sage-800">
+                                <div class="flex items-start gap-3.5 mb-3">
+                                    <span
+                                        class="p-2.5 rounded-xl bg-sage-800 border border-sage-700 shrink-0 text-sage-200"
+                                        aria-hidden="true">
+                                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                            <circle cx="12" cy="10" r="3"></circle>
+                                        </svg>
+                                    </span>
+                                    <div>
+                                        <span
+                                            class="block text-xs text-sage-300 uppercase tracking-wider font-semibold">Consultório</span>
+                                        <p class="text-base font-medium text-white">Rua Exemplo, 123, Centro</p>
+                                        <p class="text-sm text-sage-300">Taubaté/SP · Seg a Sex: 08h às 18h30 · Sáb: 08h
+                                            às 12h</p>
+                                        <a href="https://maps.app.goo.gl/AEHcQbSNnqcRJVjYA" target="_blank"
+                                            rel="noopener noreferrer"
+                                            class="inline-flex items-center gap-1.5 mt-2.5 text-sm font-semibold text-champagne-100 hover:text-white underline underline-offset-4 transition-colors">
+                                            Abrir rota no Google Maps
+                                            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                                stroke-linejoin="round" aria-hidden="true">
+                                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6">
+                                                </path>
+                                                <polyline points="15 3 21 3 21 9"></polyline>
+                                                <line x1="10" y1="14" x2="21" y2="3"></line>
+                                            </svg>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mini-fluxo interativo de pré-agendamento -->
+                    <div class="lg:col-span-7">
+                        <div class="bg-warm-50 text-sage-950 rounded-3xl p-6 sm:p-8 shadow-2xl border border-white/10">
+                            <div class="flex items-center justify-between gap-4 mb-6">
+                                <div>
+                                    <span
+                                        class="text-xs uppercase tracking-[0.16em] text-sage-600 font-bold">Pré-agendamento
+                                        rápido</span>
+                                    <h3 class="font-serif text-2xl font-semibold text-sage-950 mt-1">Monte sua mensagem
+                                        em 2 cliques</h3>
+                                </div>
+                                <span
+                                    class="hidden sm:inline-flex items-center px-3 py-1 rounded-full bg-sage-100 text-sage-800 text-xs font-semibold">Sem
+                                    formulário longo</span>
+                            </div>
+
+                            <div class="space-y-6">
+                                <!-- Passo 1 -->
+                                <fieldset>
+                                    <legend class="text-sm font-semibold text-sage-900 mb-3">1. Qual o motivo principal
+                                        da consulta?</legend>
+                                    <div id="reason-options" class="flex flex-wrap gap-2">
+                                        <button type="button" data-reason="Avaliação / Limpeza"
+                                            class="chip-btn is-selected">Avaliação / Limpeza</button>
+                                        <button type="button" data-reason="Clareamento Dental"
+                                            class="chip-btn">Clareamento</button>
+                                        <button type="button" data-reason="Odontologia Estética / Facetas"
+                                            class="chip-btn">Estética / Facetas</button>
+                                        <button type="button" data-reason="Implantes Dentários"
+                                            class="chip-btn">Implantes</button>
+                                        <button type="button" data-reason="Alinhadores Invisíveis"
+                                            class="chip-btn">Alinhadores</button>
+                                        <button type="button" data-reason="Bruxismo / Placa" class="chip-btn">Bruxismo /
+                                            Placa</button>
+                                        <button type="button" data-reason="Outro assunto"
+                                            class="chip-btn">Outro</button>
+                                    </div>
+                                </fieldset>
+
+                                <!-- Passo 2 -->
+                                <fieldset>
+                                    <legend class="text-sm font-semibold text-sage-900 mb-3">2. Qual período funciona
+                                        melhor para você?</legend>
+                                    <div id="period-options" class="flex flex-wrap gap-2">
+                                        <button type="button" data-period="manhã (08h–12h)"
+                                            class="chip-btn is-selected">Manhã (08h–12h)</button>
+                                        <button type="button" data-period="tarde (13h30–18h30)" class="chip-btn">Tarde
+                                            (13h30–18h30)</button>
+                                        <button type="button" data-period="sábado de manhã" class="chip-btn">Sábado de
+                                            manhã</button>
+                                        <button type="button" data-period="qualquer período" class="chip-btn">Sem
+                                            preferência</button>
+                                    </div>
+                                </fieldset>
+
+                                <!-- Nome opcional -->
+                                <div>
+                                    <label for="patient-name" class="block text-sm font-semibold text-sage-900 mb-2">Seu
+                                        nome <span class="font-normal text-sage-500">(opcional)</span></label>
+                                    <input type="text" id="patient-name" placeholder="Ex.: Mariana"
+                                        autocomplete="given-name" maxlength="60"
+                                        class="w-full rounded-xl border border-sage-300 bg-white px-4 py-3 text-sm text-sage-950 placeholder:text-sage-400 focus:outline-none focus:ring-2 focus:ring-sage-600 focus:border-sage-600 transition">
+                                </div>
+
+                                <!-- Preview da mensagem -->
+                                <div class="bg-sage-50 border border-sage-200 rounded-2xl p-4">
+                                    <span
+                                        class="text-[11px] uppercase tracking-wider text-sage-600 font-bold block mb-1.5">Prévia
+                                        da mensagem</span>
+                                    <p id="message-preview" class="text-sm text-sage-800 leading-relaxed"></p>
+                                </div>
+
+                                <!-- Ações -->
+                                <div class="flex flex-col sm:flex-row gap-3">
+                                    <a id="whatsapp-submit" href="https://wa.me/5512990000000" target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="flex-1 inline-flex items-center justify-center gap-2.5 bg-sage-800 hover:bg-sage-900 text-white font-semibold px-6 py-3.5 rounded-xl transition-all duration-300 shadow-md hover:shadow-lg text-sm sm:text-base">
+                                        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor"
+                                            aria-hidden="true">
+                                            <path
+                                                d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.14.11-1.84-.12-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.29-5.07-4.49-.15-.2-1.21-1.61-1.21-3.07s.77-2.18 1.04-2.48c.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.6.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.49.22.57.34.07.13.07.72-.17 1.4z" />
+                                        </svg>
+                                        Continuar no WhatsApp
+                                    </a>
+                                    <button type="button" id="copy-message-btn"
+                                        class="inline-flex items-center justify-center gap-2 border border-sage-300 bg-white hover:bg-sage-100 text-sage-900 font-semibold px-5 py-3.5 rounded-xl transition-colors text-sm shrink-0">
+                                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                            aria-hidden="true">
+                                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                        </svg>
+                                        <span id="copy-btn-label">Copiar</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-sage-950 text-sage-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+                <!-- Coluna Marca -->
+                <div>
+                    <p class="font-serif text-2xl font-semibold text-white">Dra. Ana Costa</p>
+                    <p class="text-xs uppercase tracking-[0.18em] text-sage-400 font-semibold mt-1">Odontologia
+                        Integrada</p>
+                    <p class="text-sm text-sage-300 mt-4">RT: Dra. Ana Costa<br>CRO-SP 000000</p>
+                    <div class="flex items-center gap-3 mt-5">
+                        <a href="https://wa.me/5512990000000" target="_blank" rel="noopener noreferrer"
+                            aria-label="WhatsApp da Dra. Ana Costa"
+                            class="w-9 h-9 rounded-lg bg-sage-900 hover:bg-sage-800 border border-sage-800 text-sage-200 hover:text-white flex items-center justify-center transition-colors">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path
+                                    d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.14.11-1.84-.12-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.29-5.07-4.49-.15-.2-1.21-1.61-1.21-3.07s.77-2.18 1.04-2.48c.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.6.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.49.22.57.34.07.13.07.72-.17 1.4z" />
+                            </svg>
+                        </a>
+                        <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer"
+                            aria-label="Instagram da Dra. Ana Costa"
+                            class="w-9 h-9 rounded-lg bg-sage-900 hover:bg-sage-800 border border-sage-800 text-sage-200 hover:text-white flex items-center justify-center transition-colors">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Coluna Navegação -->
+                <div>
+                    <h3 class="text-sm font-semibold text-white uppercase tracking-wider mb-4">Navegação</h3>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#sobre" class="hover:text-white transition-colors">Sobre mim</a></li>
+                        <li><a href="#tratamentos" class="hover:text-white transition-colors">Tratamentos</a></li>
+                        <li><a href="#consultorio" class="hover:text-white transition-colors">O Consultório</a></li>
+                        <li><a href="#depoimentos" class="hover:text-white transition-colors">Depoimentos</a></li>
+                        <li><a href="#faq" class="hover:text-white transition-colors">Dúvidas Frequentes</a></li>
+                    </ul>
+                </div>
+
+                <!-- Coluna Contatos -->
+                <div>
+                    <h3 class="text-sm font-semibold text-white uppercase tracking-wider mb-4">Contato</h3>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="https://wa.me/5512990000000" target="_blank" rel="noopener noreferrer"
+                                class="hover:text-white transition-colors">WhatsApp: (12) 99000-0000</a></li>
+                        <li><a href="tel:+551236000000" class="hover:text-white transition-colors">Fixo: (12)
+                                3600-0000</a></li>
+                        <li><a href="mailto:contato@anacosta.com.br"
+                                class="hover:text-white transition-colors">contato@anacosta.com.br</a></li>
+                        <li><a href="https://maps.app.goo.gl/AEHcQbSNnqcRJVjYA" target="_blank"
+                                rel="noopener noreferrer" class="hover:text-white transition-colors">Rua Exemplo, 123,
+                                Centro — Taubaté/SP</a></li>
+                    </ul>
+                </div>
+
+                <!-- Coluna Horários e Privacidade -->
+                <div>
+                    <h3 class="text-sm font-semibold text-white uppercase tracking-wider mb-4">Horários</h3>
+                    <p class="text-sm leading-relaxed text-sage-300">
+                        Segunda a sexta: 08h às 18h30<br>
+                        Sábado: 08h às 12h<br>
+                        Domingo: fechado
+                    </p>
+                    <div class="flex flex-col items-start gap-2 mt-5 text-xs">
+                        <button type="button" id="open-privacy-btn"
+                            class="text-sage-300 hover:text-white underline underline-offset-4 transition-colors">Política
+                            de Privacidade (LGPD)</button>
+                        <button type="button" id="open-cookie-prefs-btn"
+                            class="text-sage-300 hover:text-white underline underline-offset-4 transition-colors">Preferências
+                            de cookies</button>
+                    </div>
+                </div>
+            </div>
+
+            <div
+                class="mt-12 pt-6 border-t border-sage-800/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-sage-400 text-center sm:text-left">
+                <p>&copy; <span id="current-year">2026</span> Dra. Ana Costa — Odontologia. Todos os direitos
+                    reservados.</p>
+                <p class="text-sage-500">Projeto demonstrativo / conceitual — dados, avaliações e imagens ilustrativos.
+                </p>
+            </div>
         </div>
 
-        <div class="desenvolvido-por">
-            <span class="description">Desenvolvido por <a href="https://www.linkedin.com/in/samuelkorosi/"
-                    target="_blank">Samuel Korosi</a>.</span>
-            <div class="redes-sociais">
-                <span class="pipe">|</span>
-                <a href="https://www.linkedin.com/in/samuelkorosi/" target="_blank">
-                    <i class="fa-brands fa-linkedin"></i>
-                </a>
-                <span class="pipe">|</span>
-                <a href="https://github.com/samuelkorosi" target="_blank">
-                    <i class="fa-brands fa-github"></i>
-                </a>
+        <!-- Crédito do desenvolvedor -->
+        <div class="bg-[#101612] border-t border-sage-900 py-3 px-4">
+            <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-3 text-xs text-sage-400">
+                <span>Desenvolvido por <a href="https://www.linkedin.com/in/samuelkorosi/" target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-sage-200 hover:text-white font-medium transition-colors">Samuel Korosi</a></span>
+                <span class="text-sage-700" aria-hidden="true">|</span>
+                <div class="flex items-center gap-2">
+                    <a href="https://www.linkedin.com/in/samuelkorosi/" target="_blank" rel="noopener noreferrer"
+                        aria-label="LinkedIn de Samuel Korosi"
+                        class="w-7 h-7 rounded-md bg-sage-900 hover:bg-sage-800 text-sage-300 hover:text-white flex items-center justify-center transition-colors">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path
+                                d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                        </svg>
+                    </a>
+                    <a href="https://github.com/samuelkorosi" target="_blank" rel="noopener noreferrer"
+                        aria-label="GitHub de Samuel Korosi"
+                        class="w-7 h-7 rounded-md bg-sage-900 hover:bg-sage-800 text-sage-300 hover:text-white flex items-center justify-center transition-colors">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path
+                                d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z" />
+                        </svg>
+                    </a>
+                </div>
             </div>
         </div>
     </footer>
+
+    <!-- Botão flutuante de WhatsApp -->
+    <a id="whatsapp-float" href="#pre-agendamento" aria-label="Agendar consulta pelo WhatsApp"
+        class="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#1FB858] text-white shadow-lg hover:shadow-xl flex items-center justify-center transition-all duration-300 hover:scale-105">
+        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+                d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.14.11-1.84-.12-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.29-5.07-4.49-.15-.2-1.21-1.61-1.21-3.07s.77-2.18 1.04-2.48c.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.6.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.49.22.57.34.07.13.07.72-.17 1.4z" />
+        </svg>
+    </a>
+
+    <!-- Aviso discreto de cookies / LGPD -->
+    <div id="cookie-banner" role="region" aria-label="Aviso de privacidade e cookies"
+        class="fixed bottom-4 left-4 right-4 sm:right-auto sm:max-w-md z-50 bg-white border border-sage-200 rounded-2xl shadow-xl p-4 sm:p-5 hidden">
+        <p class="text-xs sm:text-sm text-sage-800 leading-relaxed mb-3.5">
+            Utilizamos apenas armazenamento essencial para lembrar sua preferência neste site demonstrativo. Nenhum dado
+            pessoal é coletado em servidores.
+            <button type="button" id="banner-privacy-link"
+                class="underline font-semibold text-sage-950 hover:text-sage-700">Saiba mais</button>.
+        </p>
+        <div class="flex items-center justify-end gap-2">
+            <button type="button" id="cookie-decline-btn"
+                class="px-3.5 py-2 rounded-lg text-xs font-semibold text-sage-700 hover:bg-sage-100 transition-colors">Recusar
+                opcionais</button>
+            <button type="button" id="cookie-accept-btn"
+                class="px-4 py-2 rounded-lg text-xs font-semibold bg-sage-800 hover:bg-sage-900 text-white transition-colors">Entendi
+                e aceitar</button>
+        </div>
+    </div>
+
+    <!-- Modal de Política de Privacidade -->
+    <dialog id="privacy-modal"
+        class="rounded-2xl max-w-lg w-[calc(100%-2rem)] p-0 shadow-2xl border border-sage-200 bg-white text-sage-900 backdrop:bg-sage-950/50 backdrop:backdrop-blur-sm">
+        <div class="p-6">
+            <div class="flex items-center justify-between pb-4 border-b border-sage-100">
+                <h2 class="font-serif text-xl font-semibold text-sage-950">Política de Privacidade (LGPD)</h2>
+                <button type="button" id="close-privacy-btn" aria-label="Fechar política de privacidade"
+                    class="p-1.5 rounded-lg text-sage-700 hover:bg-sage-100 transition-colors">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="py-4 space-y-3 text-sm text-sage-700 leading-relaxed">
+                <p><strong>Aviso de demonstração:</strong> esta é uma página conceitual criada para portfólio. Nenhuma
+                    informação digitada no pré-agendamento é enviada ou armazenada em banco de dados — ela apenas monta
+                    um texto local para abrir no WhatsApp.</p>
+                <p><strong>Armazenamento local:</strong> salvamos unicamente a sua escolha no aviso de cookies
+                    (<code>localStorage</code>) para não exibi-lo repetidamente.</p>
+                <p><strong>Em um site de clínica real:</strong> esta seção detalha o controlador dos dados, base legal,
+                    retenção, direitos do titular (Lei nº 13.709/2018) e contato do responsável.</p>
+            </div>
+            <div class="pt-3 border-t border-sage-100 flex justify-end">
+                <button type="button" id="ok-privacy-btn"
+                    class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-sage-800 hover:bg-sage-900 text-white transition-colors">Fechar</button>
+            </div>
+        </div>
+    </dialog>
 
     <script src="script.js"></script>
 </body>
